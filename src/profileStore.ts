@@ -74,13 +74,15 @@ export class ProfileStore {
             if ((e as NodeJS.ErrnoException).code === "ENOENT") return { data: emptyProfile(name) };
             throw e;
         }
-        let parsed: z.SafeParseReturnType<unknown, ProfileData>;
+        let json: unknown;
+        let valid = true;
         try {
-            parsed = profileDataSchema.safeParse(JSON.parse(raw));
+            json = JSON.parse(raw);
         } catch {
-            parsed = { success: false } as z.SafeParseReturnType<unknown, ProfileData>;
+            valid = false;
         }
-        if (parsed.success) return { data: parsed.data };
+        const parsed = valid ? profileDataSchema.safeParse(json) : undefined;
+        if (parsed?.success) return { data: parsed.data };
 
         const quarantinedTo = `${path}.corrupt-${this.clock()}`;
         await rename(path, quarantinedTo);
