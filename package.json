@@ -1,0 +1,25 @@
+{
+  "name": "puzzle-training",
+  "version": "0.1.0",
+  "description": "Chess puzzle training logic: Woodpecker cycles, Glicko puzzle rating, Puzzle Rush and attempt history",
+  "author": "Werner Kruger <wernerkruger888@gmail.com>",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
