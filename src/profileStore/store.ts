@@ -1,49 +1,7 @@
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { z } from "zod";
-import { puzzleHistoryEntrySchema } from "./puzzleHistory";
-import { emptyPuzzleRating, puzzleRatingSchema } from "./puzzleRating";
-import { rushRecordsSchema } from "./puzzleRush";
-import { woodpeckerStoreSchema } from "./woodpecker";
-
-/**
- * Everything one local profile has trained: puzzle rating, Woodpecker series, Puzzle Rush
- * records and the attempt history. Each profile is one JSON file in the store directory.
- */
-export const PROFILE_VERSION = 1;
-
-export const profileDataSchema = z.object({
-    version: z.literal(PROFILE_VERSION),
-    name: z.string(),
-    rating: puzzleRatingSchema,
-    woodpecker: woodpeckerStoreSchema,
-    rush: rushRecordsSchema,
-    /** Oldest attempt first. */
-    history: z.array(puzzleHistoryEntrySchema),
-});
-export type ProfileData = z.infer<typeof profileDataSchema>;
-
-export function emptyProfile(name: string): ProfileData {
-    return {
-        version: PROFILE_VERSION,
-        name,
-        rating: emptyPuzzleRating(),
-        woodpecker: [],
-        rush: {},
-        history: [],
-    };
-}
-
-/** File name for a profile. Names match case-insensitively, like the history store. */
-export function profileFileName(name: string): string {
-    const slug = name
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9_-]+/g, "_")
-        .replace(/^_+|_+$/g, "");
-    if (!slug) throw new Error(`invalid profile name: ${JSON.stringify(name)}`);
-    return `${slug}.json`;
-}
+import { profileFileName } from "./fileName";
+import { emptyProfile, profileDataSchema, type ProfileData } from "./schema";
 
 export interface LoadResult {
     data: ProfileData;
